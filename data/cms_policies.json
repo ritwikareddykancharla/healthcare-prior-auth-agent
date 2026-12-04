@@ -1,0 +1,852 @@
+[
+  {
+    "policy_id": "LCD-L34220-v1",
+    "version": "2025.1",
+    "title": "MRI of the Lumbar Spine Without Contrast (CPT 72148)",
+    "procedure_code": "72148",
+    "procedure_name": "MRI Lumbar Spine Without Contrast",
+    "payer_source": "CMS Public LCD Synthetic Reference (Effective 2025 H1)",
+    "effective_start": "2025-01-01",
+    "effective_end": "2025-06-30",
+    "amendment_summary": "Baseline 2025 H1 policy requiring >= 4 weeks conservative therapy or documented red flags.",
+    "clauses": [
+      {
+        "policy_id": "LCD-L34220-v1",
+        "version": "2025.1",
+        "procedure_code": "72148",
+        "procedure_name": "MRI Lumbar Spine Without Contrast",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-06-30",
+        "clause_id": "L34220-v1-C1",
+        "criterion_key": "conservative_therapy_weeks",
+        "title": "Conservative Therapy Duration (>= 4 Weeks) or Red Flags",
+        "text": "Patient with non-urgent lumbar radiculopathy or low back pain must complete at least 4 weeks of documented conservative therapy (physical therapy, NSAIDs, or structured home exercise) prior to lumbar MRI, unless red-flag signs (cauda equina syndrome, progressive motor deficit, suspected malignancy, or spinal infection) are documented.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "conservative_therapy_weeks",
+          "operator": ">=",
+          "value": 4,
+          "unit": "weeks",
+          "alternative_override": "red_flag_present"
+        },
+        "sha256_checksum": "9e534f2bad28c304"
+      },
+      {
+        "policy_id": "LCD-L34220-v1",
+        "version": "2025.1",
+        "procedure_code": "72148",
+        "procedure_name": "MRI Lumbar Spine Without Contrast",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-06-30",
+        "clause_id": "L34220-v1-C2",
+        "criterion_key": "lumbar_radiograph_recency",
+        "title": "Prior Lumbar Radiograph Within 180 Days",
+        "text": "A plain lumbar spine radiograph (X-ray) obtained within 180 days of the requested service date must be documented unless acute neurological red-flag override applies.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "lumbar_xray_days",
+          "operator": "<=",
+          "value": 180,
+          "unit": "days",
+          "alternative_override": "red_flag_present",
+          "recency_days": 180
+        },
+        "sha256_checksum": "9f5d4731a1f08389"
+      },
+      {
+        "policy_id": "LCD-L34220-v1",
+        "version": "2025.1",
+        "procedure_code": "72148",
+        "procedure_name": "MRI Lumbar Spine Without Contrast",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-06-30",
+        "clause_id": "L34220-v1-C3",
+        "criterion_key": "neuro_exam_documented",
+        "title": "Baseline Neurological Examination",
+        "text": "A focused neurological examination assessing lower extremity strength, reflexes, and sensory dermatomes must be documented in the clinical record.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "neuro_exam_documented",
+          "operator": "present",
+          "value": true
+        },
+        "sha256_checksum": "f825668e1a165c25"
+      }
+    ]
+  },
+  {
+    "policy_id": "LCD-L34220-v2",
+    "version": "2025.2",
+    "title": "MRI of the Lumbar Spine Without Contrast (CPT 72148) \u2014 Mid-Year Amendment",
+    "procedure_code": "72148",
+    "procedure_name": "MRI Lumbar Spine Without Contrast",
+    "payer_source": "CMS Public LCD Synthetic Reference (Amended Effective 2025-07-01)",
+    "effective_start": "2025-07-01",
+    "effective_end": "2026-12-31",
+    "amendment_summary": "Mid-year amendment increasing required conservative therapy from 4 weeks to 6 weeks and requiring neurological exam within 30 days.",
+    "clauses": [
+      {
+        "policy_id": "LCD-L34220-v2",
+        "version": "2025.2",
+        "procedure_code": "72148",
+        "procedure_name": "MRI Lumbar Spine Without Contrast",
+        "effective_start": "2025-07-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L34220-v2-C1",
+        "criterion_key": "conservative_therapy_weeks",
+        "title": "Conservative Therapy Duration (>= 6 Weeks) or Red Flags",
+        "text": "Effective July 1, 2025: Patient with non-urgent lumbar radiculopathy or low back pain must complete at least 6 weeks of documented supervised physical therapy and pharmacotherapy prior to lumbar MRI, unless red-flag signs (cauda equina syndrome, progressive motor deficit, suspected malignancy, or spinal infection) are documented.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "conservative_therapy_weeks",
+          "operator": ">=",
+          "value": 6,
+          "unit": "weeks",
+          "alternative_override": "red_flag_present"
+        },
+        "sha256_checksum": "6b3ca069924907d2"
+      },
+      {
+        "policy_id": "LCD-L34220-v2",
+        "version": "2025.2",
+        "procedure_code": "72148",
+        "procedure_name": "MRI Lumbar Spine Without Contrast",
+        "effective_start": "2025-07-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L34220-v2-C2",
+        "criterion_key": "lumbar_radiograph_recency",
+        "title": "Prior Lumbar Radiograph Within 180 Days",
+        "text": "A plain lumbar spine radiograph (X-ray) obtained within 180 days of the requested service date must be documented unless acute neurological red-flag override applies.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "lumbar_xray_days",
+          "operator": "<=",
+          "value": 180,
+          "unit": "days",
+          "alternative_override": "red_flag_present",
+          "recency_days": 180
+        },
+        "sha256_checksum": "c4d2c097fc3f5d7c"
+      },
+      {
+        "policy_id": "LCD-L34220-v2",
+        "version": "2025.2",
+        "procedure_code": "72148",
+        "procedure_name": "MRI Lumbar Spine Without Contrast",
+        "effective_start": "2025-07-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L34220-v2-C3",
+        "criterion_key": "neuro_exam_recency",
+        "title": "Recent Neurological Examination Within 30 Days",
+        "text": "Effective July 1, 2025: A focused neurological examination assessing lower extremity motor strength, reflexes, and sensory findings must be performed within 30 days of the requested MRI service date.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "neuro_exam_days",
+          "operator": "<=",
+          "value": 30,
+          "unit": "days",
+          "recency_days": 30
+        },
+        "sha256_checksum": "db89481f8ae2af65"
+      }
+    ]
+  },
+  {
+    "policy_id": "LCD-L38910-v1",
+    "version": "2025.1",
+    "title": "TNF-Alpha Biologic Therapy for Rheumatoid Arthritis \u2014 Adalimumab (HCPCS J0135)",
+    "procedure_code": "J0135",
+    "procedure_name": "Adalimumab Biologic Therapy for Rheumatoid Arthritis",
+    "payer_source": "CMS Public LCD Synthetic Reference (Effective 2025 Jan-May)",
+    "effective_start": "2025-01-01",
+    "effective_end": "2025-05-31",
+    "amendment_summary": "Initial 2025 policy requiring >= 1 failed csDMARD (>= 12 weeks) and TB screening within 365 days.",
+    "clauses": [
+      {
+        "policy_id": "LCD-L38910-v1",
+        "version": "2025.1",
+        "procedure_code": "J0135",
+        "procedure_name": "Adalimumab Biologic Therapy for Rheumatoid Arthritis",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-05-31",
+        "clause_id": "L38910-v1-C1",
+        "criterion_key": "csdmard_failures",
+        "title": "Prior csDMARD Trial (>= 1 Agent for >= 12 Weeks)",
+        "text": "Confirmed moderate-to-severe rheumatoid arthritis with inadequate response or documented intolerance to at least 1 conventional synthetic DMARD (such as methotrexate) for at least 12 weeks.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "csdmard_count",
+          "operator": ">=",
+          "value": 1,
+          "unit": "agents"
+        },
+        "sha256_checksum": "6f39e42817adc4a0"
+      },
+      {
+        "policy_id": "LCD-L38910-v1",
+        "version": "2025.1",
+        "procedure_code": "J0135",
+        "procedure_name": "Adalimumab Biologic Therapy for Rheumatoid Arthritis",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-05-31",
+        "clause_id": "L38910-v1-C2",
+        "criterion_key": "tb_screening_recency",
+        "title": "Negative Tuberculosis Screening Within 365 Days",
+        "text": "Negative latent tuberculosis screening (QuantiFERON-TB Gold or PPD) completed within 365 days (12 months) prior to initiating TNF-alpha biologic therapy.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "tb_test_days",
+          "operator": "<=",
+          "value": 365,
+          "unit": "days",
+          "recency_days": 365
+        },
+        "sha256_checksum": "63655239e89f8056"
+      },
+      {
+        "policy_id": "LCD-L38910-v1",
+        "version": "2025.1",
+        "procedure_code": "J0135",
+        "procedure_name": "Adalimumab Biologic Therapy for Rheumatoid Arthritis",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-05-31",
+        "clause_id": "L38910-v1-C3",
+        "criterion_key": "hepb_screening_negative",
+        "title": "Hepatitis B Surface Antigen Screening",
+        "text": "Documented negative Hepatitis B surface antigen (HBsAg) and core antibody screening prior to biologic initiation.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "hepb_negative",
+          "operator": "present",
+          "value": true
+        },
+        "sha256_checksum": "9dfbce193eb6ab09"
+      }
+    ]
+  },
+  {
+    "policy_id": "LCD-L38910-v2",
+    "version": "2025.2",
+    "title": "TNF-Alpha Biologic Therapy for Rheumatoid Arthritis \u2014 Adalimumab (HCPCS J0135) \u2014 Mid-Year Amendment",
+    "procedure_code": "J0135",
+    "procedure_name": "Adalimumab Biologic Therapy for Rheumatoid Arthritis",
+    "payer_source": "CMS Public LCD Synthetic Reference (Amended Effective 2025-06-01)",
+    "effective_start": "2025-06-01",
+    "effective_end": "2026-12-31",
+    "amendment_summary": "Mid-year amendment requiring >= 2 failed csDMARDs (or DAS28 > 5.1) and tightening TB screening recency to 180 days.",
+    "clauses": [
+      {
+        "policy_id": "LCD-L38910-v2",
+        "version": "2025.2",
+        "procedure_code": "J0135",
+        "procedure_name": "Adalimumab Biologic Therapy for Rheumatoid Arthritis",
+        "effective_start": "2025-06-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L38910-v2-C1",
+        "criterion_key": "csdmard_failures",
+        "title": "Prior csDMARD Trial (>= 2 Agents or High Disease Activity DAS28 > 5.1)",
+        "text": "Effective June 1, 2025: Confirmed rheumatoid arthritis with inadequate response or intolerance to at least 2 conventional synthetic DMARDs (e.g., methotrexate plus leflunomide or sulfasalazine), unless high disease activity (DAS28 > 5.1) is documented after 1 csDMARD.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "csdmard_count",
+          "operator": ">=",
+          "value": 2,
+          "unit": "agents",
+          "alternative_override": "high_das28_override"
+        },
+        "sha256_checksum": "be862f7d0a3dd617"
+      },
+      {
+        "policy_id": "LCD-L38910-v2",
+        "version": "2025.2",
+        "procedure_code": "J0135",
+        "procedure_name": "Adalimumab Biologic Therapy for Rheumatoid Arthritis",
+        "effective_start": "2025-06-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L38910-v2-C2",
+        "criterion_key": "tb_screening_recency",
+        "title": "Negative Tuberculosis Screening Within 180 Days",
+        "text": "Effective June 1, 2025: Negative latent tuberculosis screening (QuantiFERON-TB Gold or PPD) must be completed within 180 days (6 months) prior to service date.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "tb_test_days",
+          "operator": "<=",
+          "value": 180,
+          "unit": "days",
+          "recency_days": 180
+        },
+        "sha256_checksum": "0b993bb7e4af6c8c"
+      },
+      {
+        "policy_id": "LCD-L38910-v2",
+        "version": "2025.2",
+        "procedure_code": "J0135",
+        "procedure_name": "Adalimumab Biologic Therapy for Rheumatoid Arthritis",
+        "effective_start": "2025-06-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L38910-v2-C3",
+        "criterion_key": "hepb_screening_negative",
+        "title": "Hepatitis B Surface Antigen Screening",
+        "text": "Documented negative Hepatitis B surface antigen (HBsAg) and core antibody screening prior to biologic initiation.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "hepb_negative",
+          "operator": "present",
+          "value": true
+        },
+        "sha256_checksum": "69878ce727207fd8"
+      }
+    ]
+  },
+  {
+    "policy_id": "LCD-L33557-v1",
+    "version": "2025.1",
+    "title": "Diagnostic Left Heart Cardiac Catheterization (CPT 93458)",
+    "procedure_code": "93458",
+    "procedure_name": "Diagnostic Cardiac Catheterization with Coronary Angiography",
+    "payer_source": "CMS Public LCD Synthetic Reference (Effective 2025 Jan-Aug)",
+    "effective_start": "2025-01-01",
+    "effective_end": "2025-08-31",
+    "amendment_summary": "Baseline policy allowing CCS Class II-IV angina or abnormal stress test within 90 days.",
+    "clauses": [
+      {
+        "policy_id": "LCD-L33557-v1",
+        "version": "2025.1",
+        "procedure_code": "93458",
+        "procedure_name": "Diagnostic Cardiac Catheterization with Coronary Angiography",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-08-31",
+        "clause_id": "L33557-v1-C1",
+        "criterion_key": "ischemia_or_angina",
+        "title": "Documented Angina (CCS Class >= II) or Abnormal Stress Test Within 90 Days",
+        "text": "Patient must have documented Canadian Cardiovascular Society (CCS) Class II-IV angina OR an abnormal non-invasive stress test / coronary CTA performed within 90 days of service date.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "ccs_class",
+          "operator": ">=",
+          "value": 2,
+          "unit": "CCS class",
+          "alternative_override": "abnormal_stress_90d"
+        },
+        "sha256_checksum": "29fa5c37697c6ce5"
+      },
+      {
+        "policy_id": "LCD-L33557-v1",
+        "version": "2025.1",
+        "procedure_code": "93458",
+        "procedure_name": "Diagnostic Cardiac Catheterization with Coronary Angiography",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-08-31",
+        "clause_id": "L33557-v1-C2",
+        "criterion_key": "ecg_documented",
+        "title": "12-Lead Electrocardiogram Documented",
+        "text": "A baseline 12-lead ECG interpretation must be documented in the pre-procedural chart.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "ecg_documented",
+          "operator": "present",
+          "value": true
+        },
+        "sha256_checksum": "80d436b35741e9cf"
+      },
+      {
+        "policy_id": "LCD-L33557-v1",
+        "version": "2025.1",
+        "procedure_code": "93458",
+        "procedure_name": "Diagnostic Cardiac Catheterization with Coronary Angiography",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-08-31",
+        "clause_id": "L33557-v1-C3",
+        "criterion_key": "renal_panel_recency",
+        "title": "Serum Creatinine / eGFR Within 30 Days",
+        "text": "Serum creatinine and estimated GFR measured within 30 days prior to contrast administration must be documented.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "renal_panel_days",
+          "operator": "<=",
+          "value": 30,
+          "unit": "days",
+          "recency_days": 30
+        },
+        "sha256_checksum": "307c770841e2e407"
+      }
+    ]
+  },
+  {
+    "policy_id": "LCD-L33557-v2",
+    "version": "2025.2",
+    "title": "Diagnostic Left Heart Cardiac Catheterization (CPT 93458) \u2014 Mid-Year Amendment",
+    "procedure_code": "93458",
+    "procedure_name": "Diagnostic Cardiac Catheterization with Coronary Angiography",
+    "payer_source": "CMS Public LCD Synthetic Reference (Amended Effective 2025-09-01)",
+    "effective_start": "2025-09-01",
+    "effective_end": "2026-12-31",
+    "amendment_summary": "Mid-year amendment tightening angina criterion to CCS Class III-IV or high-risk stress test within 60 days.",
+    "clauses": [
+      {
+        "policy_id": "LCD-L33557-v2",
+        "version": "2025.2",
+        "procedure_code": "93458",
+        "procedure_name": "Diagnostic Cardiac Catheterization with Coronary Angiography",
+        "effective_start": "2025-09-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L33557-v2-C1",
+        "criterion_key": "ischemia_or_angina",
+        "title": "Refractory Angina (CCS Class >= III) or High-Risk Stress Test Within 60 Days",
+        "text": "Effective September 1, 2025: Patient must have refractory CCS Class III-IV angina on guideline-directed medical therapy OR a high-risk non-invasive stress test / CCTA (>= 70% stenosis) performed within 60 days of service date.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "ccs_class",
+          "operator": ">=",
+          "value": 3,
+          "unit": "CCS class",
+          "alternative_override": "high_risk_stress_60d"
+        },
+        "sha256_checksum": "c9d7d469744f4b9f"
+      },
+      {
+        "policy_id": "LCD-L33557-v2",
+        "version": "2025.2",
+        "procedure_code": "93458",
+        "procedure_name": "Diagnostic Cardiac Catheterization with Coronary Angiography",
+        "effective_start": "2025-09-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L33557-v2-C2",
+        "criterion_key": "ecg_documented",
+        "title": "12-Lead Electrocardiogram Documented",
+        "text": "A baseline 12-lead ECG interpretation must be documented in the pre-procedural chart.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "ecg_documented",
+          "operator": "present",
+          "value": true
+        },
+        "sha256_checksum": "c07493fbecffc710"
+      },
+      {
+        "policy_id": "LCD-L33557-v2",
+        "version": "2025.2",
+        "procedure_code": "93458",
+        "procedure_name": "Diagnostic Cardiac Catheterization with Coronary Angiography",
+        "effective_start": "2025-09-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L33557-v2-C3",
+        "criterion_key": "renal_panel_recency",
+        "title": "Serum Creatinine / eGFR Within 30 Days",
+        "text": "Serum creatinine and estimated GFR measured within 30 days prior to contrast administration must be documented.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "renal_panel_days",
+          "operator": "<=",
+          "value": 30,
+          "unit": "days",
+          "recency_days": 30
+        },
+        "sha256_checksum": "237d494a01d3c3e6"
+      }
+    ]
+  },
+  {
+    "policy_id": "LCD-L33718-v1",
+    "version": "2025.1",
+    "title": "Continuous Positive Airway Pressure (CPAP) for Obstructive Sleep Apnea (HCPCS E0601)",
+    "procedure_code": "E0601",
+    "procedure_name": "CPAP Device for Obstructive Sleep Apnea",
+    "payer_source": "CMS Public LCD Synthetic Reference (Effective 2025 H1)",
+    "effective_start": "2025-01-01",
+    "effective_end": "2025-06-30",
+    "amendment_summary": "Baseline policy requiring face-to-face eval and AHI >= 15 (or AHI >= 5 with symptoms/comorbidities).",
+    "clauses": [
+      {
+        "policy_id": "LCD-L33718-v1",
+        "version": "2025.1",
+        "procedure_code": "E0601",
+        "procedure_name": "CPAP Device for Obstructive Sleep Apnea",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-06-30",
+        "clause_id": "L33718-v1-C1",
+        "criterion_key": "ahi_threshold",
+        "title": "Polysomnography / HSAT Apnea-Hypopnea Index Threshold",
+        "text": "Diagnostic sleep study (PSG or HSAT) must demonstrate AHI >= 15 events/hour, OR AHI >= 5 events/hour with documented daytime sleepiness, hypertension, ischemic heart disease, or stroke history.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "ahi_score",
+          "operator": ">=",
+          "value": 15,
+          "unit": "events/hr",
+          "alternative_override": "ahi_5_with_symptoms"
+        },
+        "sha256_checksum": "6e6708d274b85bca"
+      },
+      {
+        "policy_id": "LCD-L33718-v1",
+        "version": "2025.1",
+        "procedure_code": "E0601",
+        "procedure_name": "CPAP Device for Obstructive Sleep Apnea",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-06-30",
+        "clause_id": "L33718-v1-C2",
+        "criterion_key": "face_to_face_eval",
+        "title": "Face-to-Face Clinical Evaluation",
+        "text": "A face-to-face clinical evaluation documenting signs and symptoms of obstructive sleep apnea must be completed prior to the sleep study.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "face_to_face_documented",
+          "operator": "present",
+          "value": true
+        },
+        "sha256_checksum": "73f51f219a8b7df2"
+      }
+    ]
+  },
+  {
+    "policy_id": "LCD-L33718-v2",
+    "version": "2025.2",
+    "title": "Continuous Positive Airway Pressure (CPAP) for Obstructive Sleep Apnea (HCPCS E0601) \u2014 Mid-Year Amendment",
+    "procedure_code": "E0601",
+    "procedure_name": "CPAP Device for Obstructive Sleep Apnea",
+    "payer_source": "CMS Public LCD Synthetic Reference (Amended Effective 2025-07-01)",
+    "effective_start": "2025-07-01",
+    "effective_end": "2026-12-31",
+    "amendment_summary": "Mid-year amendment adding mandatory Epworth Sleepiness Scale (ESS >= 10) for AHI 5-14 cases and requiring sleep study within 365 days.",
+    "clauses": [
+      {
+        "policy_id": "LCD-L33718-v2",
+        "version": "2025.2",
+        "procedure_code": "E0601",
+        "procedure_name": "CPAP Device for Obstructive Sleep Apnea",
+        "effective_start": "2025-07-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L33718-v2-C1",
+        "criterion_key": "ahi_threshold_v2",
+        "title": "Sleep Study AHI >= 15 or AHI 5-14 With Documented ESS >= 10",
+        "text": "Effective July 1, 2025: Diagnostic sleep study must show AHI >= 15 events/hour, OR AHI 5-14 events/hour accompanied by a documented Epworth Sleepiness Scale (ESS) score >= 10 and qualifying comorbidity.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "ahi_score",
+          "operator": ">=",
+          "value": 15,
+          "unit": "events/hr",
+          "alternative_override": "ahi_5_with_ess_10"
+        },
+        "sha256_checksum": "b732928f98e3993d"
+      },
+      {
+        "policy_id": "LCD-L33718-v2",
+        "version": "2025.2",
+        "procedure_code": "E0601",
+        "procedure_name": "CPAP Device for Obstructive Sleep Apnea",
+        "effective_start": "2025-07-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L33718-v2-C2",
+        "criterion_key": "sleep_study_recency",
+        "title": "Sleep Study Performed Within 365 Days",
+        "text": "Effective July 1, 2025: The qualifying PSG or HSAT sleep study must be dated within 365 days of the CPAP order service date.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "sleep_study_days",
+          "operator": "<=",
+          "value": 365,
+          "unit": "days",
+          "recency_days": 365
+        },
+        "sha256_checksum": "18a6b1e469ee9b57"
+      },
+      {
+        "policy_id": "LCD-L33718-v2",
+        "version": "2025.2",
+        "procedure_code": "E0601",
+        "procedure_name": "CPAP Device for Obstructive Sleep Apnea",
+        "effective_start": "2025-07-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L33718-v2-C3",
+        "criterion_key": "face_to_face_eval",
+        "title": "Face-to-Face Clinical Evaluation",
+        "text": "A face-to-face clinical evaluation documenting signs and symptoms of obstructive sleep apnea must be completed prior to the sleep study.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "face_to_face_documented",
+          "operator": "present",
+          "value": true
+        },
+        "sha256_checksum": "ba2ff651f46605da"
+      }
+    ]
+  },
+  {
+    "policy_id": "NCD-100.1-v1",
+    "version": "2025.1",
+    "title": "Bariatric Surgery \u2014 Laparoscopic Sleeve Gastrectomy (CPT 43775)",
+    "procedure_code": "43775",
+    "procedure_name": "Laparoscopic Sleeve Gastrectomy (Bariatric Surgery)",
+    "payer_source": "CMS Public NCD Synthetic Reference (Effective 2025 Jan-Jul)",
+    "effective_start": "2025-01-01",
+    "effective_end": "2025-07-31",
+    "amendment_summary": "Baseline NCD requiring BMI >= 40 (or >= 35 with comorbidity), >= 6 months supervised weight management, and psychological clearance.",
+    "clauses": [
+      {
+        "policy_id": "NCD-100.1-v1",
+        "version": "2025.1",
+        "procedure_code": "43775",
+        "procedure_name": "Laparoscopic Sleeve Gastrectomy (Bariatric Surgery)",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-07-31",
+        "clause_id": "NCD100-v1-C1",
+        "criterion_key": "bmi_threshold",
+        "title": "Qualifying BMI (>= 40 or >= 35 With Comorbidity)",
+        "text": "Documented BMI >= 40 kg/m2, OR BMI >= 35 kg/m2 with at least one severe obesity-related comorbidity (type 2 diabetes, obstructive sleep apnea, or uncontrolled hypertension).",
+        "required": true,
+        "threshold_spec": {
+          "metric": "bmi",
+          "operator": ">=",
+          "value": 40.0,
+          "unit": "kg/m2",
+          "alternative_override": "bmi_35_with_comorbidity"
+        },
+        "sha256_checksum": "4f02be91f35254ba"
+      },
+      {
+        "policy_id": "NCD-100.1-v1",
+        "version": "2025.1",
+        "procedure_code": "43775",
+        "procedure_name": "Laparoscopic Sleeve Gastrectomy (Bariatric Surgery)",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-07-31",
+        "clause_id": "NCD100-v1-C2",
+        "criterion_key": "weight_program_months",
+        "title": "Supervised Weight Management Program (>= 6 Months)",
+        "text": "Patient must complete at least 6 months of documented medically supervised weight management prior to bariatric surgery.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "weight_program_months",
+          "operator": ">=",
+          "value": 6,
+          "unit": "months"
+        },
+        "sha256_checksum": "aa48ac62fd55ffbc"
+      },
+      {
+        "policy_id": "NCD-100.1-v1",
+        "version": "2025.1",
+        "procedure_code": "43775",
+        "procedure_name": "Laparoscopic Sleeve Gastrectomy (Bariatric Surgery)",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-07-31",
+        "clause_id": "NCD100-v1-C3",
+        "criterion_key": "psych_clearance",
+        "title": "Pre-Operative Psychological Clearance",
+        "text": "A formal pre-operative psychological evaluation clearing the patient for bariatric surgery must be documented.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "psych_clearance",
+          "operator": "present",
+          "value": true
+        },
+        "sha256_checksum": "7e89019ee509f8a0"
+      }
+    ]
+  },
+  {
+    "policy_id": "NCD-100.1-v2",
+    "version": "2025.2",
+    "title": "Bariatric Surgery \u2014 Laparoscopic Sleeve Gastrectomy (CPT 43775) \u2014 Mid-Year Amendment",
+    "procedure_code": "43775",
+    "procedure_name": "Laparoscopic Sleeve Gastrectomy (Bariatric Surgery)",
+    "payer_source": "CMS Public NCD Synthetic Reference (Amended Effective 2025-08-01)",
+    "effective_start": "2025-08-01",
+    "effective_end": "2026-12-31",
+    "amendment_summary": "Mid-year amendment reducing mandatory supervised weight management duration from 6 months to 3 months while adding nutritional counseling clearance.",
+    "clauses": [
+      {
+        "policy_id": "NCD-100.1-v2",
+        "version": "2025.2",
+        "procedure_code": "43775",
+        "procedure_name": "Laparoscopic Sleeve Gastrectomy (Bariatric Surgery)",
+        "effective_start": "2025-08-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "NCD100-v2-C1",
+        "criterion_key": "bmi_threshold",
+        "title": "Qualifying BMI (>= 40 or >= 35 With Comorbidity)",
+        "text": "Documented BMI >= 40 kg/m2, OR BMI >= 35 kg/m2 with at least one severe obesity-related comorbidity (type 2 diabetes, obstructive sleep apnea, or uncontrolled hypertension).",
+        "required": true,
+        "threshold_spec": {
+          "metric": "bmi",
+          "operator": ">=",
+          "value": 40.0,
+          "unit": "kg/m2",
+          "alternative_override": "bmi_35_with_comorbidity"
+        },
+        "sha256_checksum": "33380b0dfbe46b24"
+      },
+      {
+        "policy_id": "NCD-100.1-v2",
+        "version": "2025.2",
+        "procedure_code": "43775",
+        "procedure_name": "Laparoscopic Sleeve Gastrectomy (Bariatric Surgery)",
+        "effective_start": "2025-08-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "NCD100-v2-C2",
+        "criterion_key": "weight_program_months",
+        "title": "Supervised Weight Management Program (>= 3 Months)",
+        "text": "Effective August 1, 2025: Patient must complete at least 3 months of documented medically supervised weight management with registered dietitian nutritional counseling.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "weight_program_months",
+          "operator": ">=",
+          "value": 3,
+          "unit": "months"
+        },
+        "sha256_checksum": "1d7e6c8162c02f3d"
+      },
+      {
+        "policy_id": "NCD-100.1-v2",
+        "version": "2025.2",
+        "procedure_code": "43775",
+        "procedure_name": "Laparoscopic Sleeve Gastrectomy (Bariatric Surgery)",
+        "effective_start": "2025-08-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "NCD100-v2-C3",
+        "criterion_key": "psych_clearance",
+        "title": "Pre-Operative Psychological Clearance",
+        "text": "A formal pre-operative psychological evaluation clearing the patient for bariatric surgery must be documented.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "psych_clearance",
+          "operator": "present",
+          "value": true
+        },
+        "sha256_checksum": "605fe7fb1c2b0d0c"
+      }
+    ]
+  },
+  {
+    "policy_id": "LCD-L39402-v1",
+    "version": "2025.1",
+    "title": "Biologic Therapy for Severe Eosinophilic Asthma \u2014 Dupilumab (HCPCS J0591)",
+    "procedure_code": "J0591",
+    "procedure_name": "Dupilumab Biologic Therapy for Severe Asthma",
+    "payer_source": "CMS Public LCD Synthetic Reference (Effective 2025 Jan-Sep)",
+    "effective_start": "2025-01-01",
+    "effective_end": "2025-09-30",
+    "amendment_summary": "Baseline policy requiring ICS+LABA controller >= 3 months and blood eosinophils >= 150 cells/uL within 365 days.",
+    "clauses": [
+      {
+        "policy_id": "LCD-L39402-v1",
+        "version": "2025.1",
+        "procedure_code": "J0591",
+        "procedure_name": "Dupilumab Biologic Therapy for Severe Asthma",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-09-30",
+        "clause_id": "L39402-v1-C1",
+        "criterion_key": "ics_laba_therapy",
+        "title": "Uncontrolled Asthma on ICS + LABA Therapy (>= 3 Months)",
+        "text": "Documented severe persistent asthma remaining inadequately controlled despite at least 3 months of adherent medium- or high-dose inhaled corticosteroid (ICS) plus long-acting beta-agonist (LABA).",
+        "required": true,
+        "threshold_spec": {
+          "metric": "ics_laba_months",
+          "operator": ">=",
+          "value": 3,
+          "unit": "months"
+        },
+        "sha256_checksum": "bb85bf5dfb36ab49"
+      },
+      {
+        "policy_id": "LCD-L39402-v1",
+        "version": "2025.1",
+        "procedure_code": "J0591",
+        "procedure_name": "Dupilumab Biologic Therapy for Severe Asthma",
+        "effective_start": "2025-01-01",
+        "effective_end": "2025-09-30",
+        "clause_id": "L39402-v1-C2",
+        "criterion_key": "eosinophil_threshold",
+        "title": "Blood Eosinophil Count >= 150 cells/uL Within 365 Days",
+        "text": "Baseline blood eosinophil count >= 150 cells/uL measured within 365 days prior to initiation (or oral corticosteroid-dependent asthma).",
+        "required": true,
+        "threshold_spec": {
+          "metric": "eosinophils",
+          "operator": ">=",
+          "value": 150,
+          "unit": "cells/uL",
+          "recency_days": 365,
+          "alternative_override": "ocs_dependent"
+        },
+        "sha256_checksum": "f0afe6acdf30bf4b"
+      }
+    ]
+  },
+  {
+    "policy_id": "LCD-L39402-v2",
+    "version": "2025.2",
+    "title": "Biologic Therapy for Severe Eosinophilic Asthma \u2014 Dupilumab (HCPCS J0591) \u2014 Mid-Year Amendment",
+    "procedure_code": "J0591",
+    "procedure_name": "Dupilumab Biologic Therapy for Severe Asthma",
+    "payer_source": "CMS Public LCD Synthetic Reference (Amended Effective 2025-10-01)",
+    "effective_start": "2025-10-01",
+    "effective_end": "2026-12-31",
+    "amendment_summary": "Mid-year amendment raising eosinophil threshold to >= 300 cells/uL within 180 days and requiring >= 2 exacerbations in past 12 months.",
+    "clauses": [
+      {
+        "policy_id": "LCD-L39402-v2",
+        "version": "2025.2",
+        "procedure_code": "J0591",
+        "procedure_name": "Dupilumab Biologic Therapy for Severe Asthma",
+        "effective_start": "2025-10-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L39402-v2-C1",
+        "criterion_key": "ics_laba_therapy",
+        "title": "Uncontrolled Asthma on High-Dose ICS + LABA (>= 3 Months)",
+        "text": "Effective October 1, 2025: Documented severe persistent asthma inadequately controlled on high-dose ICS + LABA for at least 3 months.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "ics_laba_months",
+          "operator": ">=",
+          "value": 3,
+          "unit": "months"
+        },
+        "sha256_checksum": "887bc374b2214c6e"
+      },
+      {
+        "policy_id": "LCD-L39402-v2",
+        "version": "2025.2",
+        "procedure_code": "J0591",
+        "procedure_name": "Dupilumab Biologic Therapy for Severe Asthma",
+        "effective_start": "2025-10-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L39402-v2-C2",
+        "criterion_key": "eosinophil_threshold",
+        "title": "Blood Eosinophil Count >= 300 cells/uL Within 180 Days",
+        "text": "Effective October 1, 2025: Baseline blood eosinophil count >= 300 cells/uL (or FeNO >= 25 ppb) measured within 180 days of service date.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "eosinophils",
+          "operator": ">=",
+          "value": 300,
+          "unit": "cells/uL",
+          "recency_days": 180,
+          "alternative_override": "ocs_dependent"
+        },
+        "sha256_checksum": "482e0ad19cbaed98"
+      },
+      {
+        "policy_id": "LCD-L39402-v2",
+        "version": "2025.2",
+        "procedure_code": "J0591",
+        "procedure_name": "Dupilumab Biologic Therapy for Severe Asthma",
+        "effective_start": "2025-10-01",
+        "effective_end": "2026-12-31",
+        "clause_id": "L39402-v2-C3",
+        "criterion_key": "exacerbation_count",
+        "title": "Documented Exacerbations (>= 2 in Past 12 Months)",
+        "text": "Effective October 1, 2025: At least 2 asthma exacerbations requiring systemic corticosteroids in the preceding 12 months.",
+        "required": true,
+        "threshold_spec": {
+          "metric": "asthma_exacerbations_12m",
+          "operator": ">=",
+          "value": 2,
+          "unit": "events"
+        },
+        "sha256_checksum": "75712415cc3b7674"
+      }
+    ]
+  }
+]

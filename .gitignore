@@ -1,0 +1,25 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Runtime SQLite artifacts (regenerated automatically)
+data/*.sqlite3
+data/*.sqlite3-journal
+
+# Environment / secrets
+.env
+.env.local
+
+# Node / Vite frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS
+.DS_Store

@@ -1,0 +1,62 @@
+name: CI & Deployment Eval Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests-and-eval-gate:
+    name: Pytest, Ruff & 50-Case Deployment Eval Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --extra dev
+
+      - name: Lint with Ruff
+        run: uv run ruff check src tests
+
+      - name: Run Pytest suite
+        run: uv run pytest -v
+
+      - name: Run 50-Case Deployment Eval Gate (Zero PHI Leaks & 0% False Auto-Denials)
+        run: uv run python -m src.eval.run_eval
+
+      - name: Upload Eval Gate Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-json
+          path: reports/eval_report.json
+
+  frontend-build:
+    name: Vite + React + TypeScript Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Type-check & build production bundle
+        run: npm run build
