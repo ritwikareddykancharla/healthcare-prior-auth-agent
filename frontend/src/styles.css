@@ -743,3 +743,52 @@ code {
   margin-bottom: 16px;
   font-size: 0.88rem;
 }
+
+.pill-demo {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(90deg, #eff6ff 0%, #f0fdf4 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  font-size: 0.87rem;
+  color: #1e3a8a;
+}
+
+.demo-repo-link {
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.demo-repo-link:hover {
+  text-decoration: underline;
+}
+
+.arch-frame {
+  margin-top: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.arch-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 1280px;
+  margin: 0 auto;
+}

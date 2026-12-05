@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "./api";
+import { api, isClientSideDemoMode } from "./api";
 import { CaseAdjudicator } from "./components/CaseAdjudicator";
 import { EvalComparisonCard } from "./components/EvalComparisonCard";
 import { HitlQueue } from "./components/HitlQueue";
@@ -10,7 +10,7 @@ import type {
   EvalReport,
 } from "./types";
 
-type Tab = "adjudicate" | "hitl" | "eval";
+type Tab = "adjudicate" | "hitl" | "eval" | "architecture";
 
 export function App() {
   const [tab, setTab] = useState<Tab>("adjudicate");
@@ -21,20 +21,32 @@ export function App() {
   const [adjudicating, setAdjudicating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [provider, setProvider] = useState<string>("deterministic");
+  const [demoMode, setDemoMode] = useState<boolean>(false);
 
-  async function refreshAll() {
+  async function refreshAll(runInitialDemoCase = false) {
     try {
-      const [h, c, q, ev] = await Promise.all([
-        api.health(),
+      const h = await api.health();
+      const [c, q, ev] = await Promise.all([
         api.listCases(),
         api.getHitlQueue(),
         api.getLatestEval(),
       ]);
+      const inDemo = isClientSideDemoMode();
+      setDemoMode(inDemo);
       setProvider(h.llm_provider);
       setCases(c);
       setHitlPackets(q);
       setEvalReport(ev);
       setError(null);
+
+      if (runInitialDemoCase && inDemo && c.length > 0) {
+        const defaultCaseId = "SYNTHETIC-PA-038";
+        const initial = await api.adjudicateCase(
+          c.some((item) => item.case_id === defaultCaseId) ? defaultCaseId : c[0].case_id
+        );
+        setLastResult(initial);
+        setHitlPackets(await api.getHitlQueue());
+      }
     } catch (err) {
       setError(
         err instanceof Error
@@ -45,7 +57,7 @@ export function App() {
   }
 
   useEffect(() => {
-    void refreshAll();
+    void refreshAll(true);
   }, []);
 
   async function handleAdjudicate(caseId: string) {
@@ -92,6 +104,11 @@ export function App() {
           </div>
         </div>
         <div className="badge-row">
+          {demoMode && (
+            <span className="pill pill-demo">
+              Mode: <strong>Live Static Demo (50 Real Synthetic Cases)</strong>
+            </span>
+          )}
           <span className="pill pill-neutral">
             Provider: <strong>{provider}</strong>
           </span>
@@ -111,6 +128,25 @@ export function App() {
           )}
         </div>
       </header>
+
+      {demoMode && (
+        <div className="demo-banner">
+          <span>
+            <strong>Client-Side Live Demo Mode:</strong> Running offline with real LangGraph + MCP
+            adjudication outputs, SHA-256 CMS clause checksums, and OpenTelemetry trace spans across
+            all 50 synthetic cases (0% real PHI). Pick any case below or resolve items in the
+            Clinician HITL Queue.
+          </span>
+          <a
+            href="https://github.com/ritwikareddykancharla/healthcare-prior-auth-agent"
+            target="_blank"
+            rel="noreferrer"
+            className="demo-repo-link"
+          >
+            View Source on GitHub &rarr;
+          </a>
+        </div>
+      )}
 
       <nav className="nav-tabs">
         <button
@@ -132,6 +168,12 @@ export function App() {
         >
           3. 50-Case Eval Gate Comparison
         </button>
+        <button
+          className={`tab-btn ${tab === "architecture" ? "tab-active" : ""}`}
+          onClick={() => setTab("architecture")}
+        >
+          4. Architecture Diagram
+        </button>
       </nav>
 
       {error && <div className="error-banner">{error}</div>}
@@ -151,7 +193,7 @@ export function App() {
           <HitlQueue
             packets={hitlPackets}
             onResolve={handleResolve}
-            onRefresh={() => void refreshAll()}
+            onRefresh={() => void refreshAll(false)}
           />
         )}
 
@@ -161,6 +203,35 @@ export function App() {
           ) : (
             <div className="card empty-state">Loading 50-case eval report...</div>
           ))}
+
+        {tab === "architecture" && (
+          <div className="card">
+            <div className="card-header">
+              <div>
+                <h3>System Architecture — LangGraph + Effective-Date Hybrid RAG + MCP</h3>
+                <p className="muted">
+                  Deterministic PHI redaction boundary, stateful Proposer &rarr; Critic &rarr; Hard
+                  Escalation Gate workflow, official MCP server, and persistent SQLite HITL queue.
+                </p>
+              </div>
+              <a
+                href="https://github.com/ritwikareddykancharla/healthcare-prior-auth-agent/blob/main/docs/architecture.excalidraw"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-secondary"
+              >
+                Open Editable Excalidraw &rarr;
+              </a>
+            </div>
+            <div className="arch-frame">
+              <img
+                src="./architecture.svg"
+                alt="Auditable Healthcare Prior-Authorization Agent Architecture Diagram"
+                className="arch-img"
+              />
+            </div>
+          </div>
+        )}
       </main>
     </div>
   );

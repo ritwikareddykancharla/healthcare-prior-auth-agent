@@ -19,7 +19,7 @@ export function CaseAdjudicator({
 }: Props) {
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [selectedCaseId, setSelectedCaseId] = useState<string>(
-    cases[0]?.case_id ?? "SYNTHETIC-PA-001"
+    result?.case_id ?? cases[0]?.case_id ?? "SYNTHETIC-PA-038"
   );
 
   const visibleCases = cases.filter((c) =>

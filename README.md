@@ -1,6 +1,12 @@
 # Auditable Healthcare Prior-Authorization Agent (LangGraph + Effective-Date Hybrid RAG + MCP)
 
+> **[Live Interactive Demo](https://ritwikareddykancharla.github.io/healthcare-prior-auth-agent/)** &nbsp;|&nbsp; **[Editable Excalidraw](docs/architecture.excalidraw)** &nbsp;|&nbsp; **[Reference Architecture](ARCHITECTURE.md)**
+
 A production-shaped, safety-hardened **Healthcare Prior-Authorization Agent** engineered for high-trust clinical workflows. Built with **LangGraph** (`StateGraph` + persistent checkpoint memory), an **official Model Context Protocol (MCP) server** serving effective-date-filtered hybrid RAG (**BM25 + Dense Vector + RRF + Pairwise Reranker**), **deterministic PHI redaction middleware**, **OpenTelemetry / LangFuse waterfall tracing**, and a **FastAPI + React/TypeScript Clinician HITL Escalation Dashboard**.
+
+![Architecture Diagram](docs/architecture.svg)
+
+*Architecture diagram ([Editable Excalidraw](docs/architecture.excalidraw) &bull; [Live Interactive Demo](https://ritwikareddykancharla.github.io/healthcare-prior-auth-agent/))*
 
 > **100% Synthetic Data Guarantee:** Zero real Protected Health Information (PHI) is included anywhere in this repository. All 50 patient charts (`SYNTHETIC-PA-001`–`SYNTHETIC-PA-050`), names, MRNs (`SYN-MRN-*`), SSNs (`999-*`), phones (`555-01xx`), emails (`*.invalid`), and CMS-style policies are deterministically generated synthetic fixtures.
 

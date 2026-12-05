@@ -4,6 +4,10 @@ This document describes the system architecture, safety invariants, data privacy
 
 ## 1. End-to-End LangGraph Orchestration (Proposer → Critic → Escalation Gate)
 
+![Architecture Diagram](docs/architecture.svg)
+
+*[Open Editable Excalidraw Source](docs/architecture.excalidraw) &bull; [Try Live Interactive Clinician Demo](https://ritwikareddykancharla.github.io/healthcare-prior-auth-agent/)*
+
 Every prior-authorization request executes through a stateful **LangGraph `StateGraph`** backed by persistent checkpoint memory (`MemorySaver`, thread-keyed by `case_id`). No decision can bypass the Critic audit or Escalation Gate safety barrier.
 
 ```mermaid
